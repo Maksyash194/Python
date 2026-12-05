@@ -10,6 +10,11 @@ class PagesCalculator:
             self.url = url
             self.wait = WebDriverWait(self.driver, 30)
             self.wait_45 = WebDriverWait(self.driver, 45)
+            delay_input = (By.CSS_SELECTOR, "#delay")
+            button_num_submit = (By.XPATH, "//span[text()='{}']")
+            button_action_submit = (By.XPATH, "// span[text() = action]")
+            button_rez_submit = (By.XPATH, "//span[@class = 'btn btn-outline-warning']")
+            result_screen = (By.CSS_SELECTOR, ".screen")
 
     def open_pages(self):
         self.driver.get("https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
@@ -26,5 +31,5 @@ class PagesCalculator:
     def setting_button_rez_submit (self):
         self.driver.find_element(self.button_rez_submit)
 
-    def end_result_screen(self):
-        rezult = self.wait_45.until(EC.presence_of_element_located(self.result_screen), "15")
+    def wait_for_result(self, text):
+        self.wait_45.until(EC.text_to_be_present_in_element(self.SCREEN, text))
