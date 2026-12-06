@@ -8,18 +8,18 @@ class ShopPage:
             self.driver = driver
             self.wait = WebDriverWait(self.driver, 20)
 
-    def open_page_shop(self):
+    def page_open(self):
         self.driver.get("https://www.saucedemo.com/")
 
-    def authorize_in_shop(self, username, password):
-        input_login_str = self.wait.until(
+    def page_login(self, username, password):
+        self.input_login_str = self.wait.until(
              EC.visibility_of_element_located(self.input_login))
-        input_password_str = self.wait.until(
+        self.input_password_str = self.wait.until(
              EC.visibility_of_element_located(self.input_password))
-        login_button_str = self.wait.until(
+        self.login_button_str = self.wait.until(
              EC.visibility_of_element_located(self.button_login))
     
-    def add_product_basket(self):
+    def page_add_to_cart(self):
         self.wait.until(
              EC.element_to_be_clickable(self.add_Sauce_Labs_Backpack))
         self.wait.until(
@@ -27,29 +27,28 @@ class ShopPage:
         self.wait.until(
              EC.element_to_be_clickable(self.add_Sauce_Labs_Onesie))
         
-    def basket_shop(self):
-        cart_link = self.wait.until(
+    def page_open_cart(self):
+        self.cart_link = self.wait.until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, ".shopping_cart_container a")))
-        checkout_btn = self.wait.until(
+        self.checkout_btn = self.wait.until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, ".checkout_button")))
 
-    def basket_autorization_string_shop(self):
-        first_name = self.wait.until(
+    def page_auth(self):
+        self.first_name = self.wait.until(
              EC.visibility_of_element_located
-        ((By.ID, "first-name")))
+        ((By.ID, "first-name"))).send_keys("Максим")
 
-        last_name = self.wait.until(
+        self.last_name = self.wait.until(
              EC.visibility_of_element_located
-        ((By.ID, "last-name")))
+        ((By.ID, "last-name"))).send_keys("Малинин")
 
-        postal_code = self.wait.until
-        (EC.visibility_of_element_located
-        ((By.ID, "postal-code")))
+        self.postal_code = self.wait.until(
+             EC.visibility_of_element_located)((
+             By.ID, "postal-code")).send_keys("454079")
 
-        continue_btn = self.wait.until
-        (EC.element_to_be_clickable
-        ((By.ID, "continue")))
+        self.continue_btn = self.wait.until(
+          EC.element_to_be_clickable((By.ID, "continue"))).click()
 
-    def rezult_total(self):
+    def page_result(self):
         total_element = self.wait.until
         return total_element.text
