@@ -13,15 +13,16 @@ def driver():
     driver.quit()
 
 def test_shop_total(driver):
-    page = ShopPage(driver)
+    page = ShopPage(driver, 
+    url="https://www.saucedemo.com/")
     page.open()
-    page.login("standard_user", "secret_sauce")
+    page.login()
     page.add_to_cart("sauce-labs-backpack")
     page.add_to_cart("sauce-labs-bolt-t-shirt")
     page.add_to_cart("sauce-labs-onesie")
     page.open_cart()
-    page.click_checkout()
-    page.fill_form("Максим", "Малинин", "454079")
-
+    page.form("Максим", "Малинин", "454079")
+    page.Continue()
+    
     total = page.get_total_price()
     assert total == "Total: $58.29", f"Ожидали $58.29, получено '{total}'"

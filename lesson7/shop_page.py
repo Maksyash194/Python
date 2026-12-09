@@ -4,51 +4,77 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 class ShopPage:
-    def __init__(self, driver):
+
+     input_login_str = (By.ID, "user-name")
+     input_password = (By.ID, "password")
+     login_button_str = (By.ID, "login-button")
+     Backpack = (By.ID, "add-to-cart-sauce-labs-backpack" )
+     Shirt = (By.ID, "add-to-cart-sauce-labs-bolt-t-shirt")
+     Onesie = (By.ID, "add-to-cart-sauce-labs-onesie")
+     cart_link = (By.ID, "shopping_cart_container")
+     checkout = (By.ID, "checkout")
+     first_name= (By.ID, "first-name")
+     last_name= (By.ID, "last-name")
+     postal_code= (By.ID, "postal-code")
+     Profile = (By.ID, "continue")
+     total = (By.CSS_SELECTOR, ".summary_total_label")
+
+     def __init__(self, driver, url):
             self.driver = driver
+            self.url = url
             self.wait = WebDriverWait(self.driver, 20)
-
-    def page_open(self):
-        self.driver.get("https://www.saucedemo.com/")
-
-    def page_login(self, username, password):
-        self.input_login_str = self.wait.until(
-             EC.visibility_of_element_located(self.input_login))
-        self.input_password_str = self.wait.until(
-             EC.visibility_of_element_located(self.input_password))
-        self.login_button_str = self.wait.until(
-             EC.visibility_of_element_located(self.button_login))
-    
-    def page_add_to_cart(self):
-        self.wait.until(
-             EC.element_to_be_clickable(self.add_Sauce_Labs_Backpack))
-        self.wait.until(
-             EC.element_to_be_clickable(self.add_Sauce_Labs_Bolt_T_Shirt))
-        self.wait.until(
-             EC.element_to_be_clickable(self.add_Sauce_Labs_Onesie))
+            self.wait_60 = WebDriverWait(self.driver, 60)
+            
+     def open(self):
         
-    def page_open_cart(self):
-        self.cart_link = self.wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, ".shopping_cart_container a")))
-        self.checkout_btn = self.wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, ".checkout_button")))
+          self.driver.get("https://www.saucedemo.com/")
 
-    def page_auth(self):
-        self.first_name = self.wait.until(
-             EC.visibility_of_element_located
-        ((By.ID, "first-name"))).send_keys("Максим")
+     def login(self):
 
-        self.last_name = self.wait.until(
-             EC.visibility_of_element_located
-        ((By.ID, "last-name"))).send_keys("Малинин")
+          self.driver.find_element(
+              *self.input_login_str).send_keys("standard_user")
 
-        self.postal_code = self.wait.until(
-             EC.visibility_of_element_located)((
-             By.ID, "postal-code")).send_keys("454079")
+          self.driver.find_element(
+              *self.input_password).send_keys("secret_sauce")
 
-        self.continue_btn = self.wait.until(
-          EC.element_to_be_clickable((By.ID, "continue"))).click()
+          self.driver.find_element(
+              *self.login_button_str).click()
+    
+     def add_to_cart(self, product_id):
+        
+        locator = (
+            By.ID, f"add-to-cart-{product_id}")
+        
+        self.wait.until(
+            EC.element_to_be_clickable(locator)).click()
+        
+     def open_cart(self):
+        
+        self.driver.find_element(
+            *self.cart_link).click()
 
-    def page_result(self):
-        total_element = self.wait.until
-        return total_element.text
+        self.driver.find_element(
+            *self.checkout).click()
+
+     def form(self, first_name, last_name, postal_code):
+        
+        self.driver.find_element(
+            *self.first_name).send_keys("Максим")
+
+        self.driver.find_element(
+            *self.last_name).send_keys("Малинин")
+
+        self.driver.find_element(
+            *self.postal_code).send_keys("454079")
+
+     def Continue(self):
+
+        self.driver.find_element(
+            *self.Profile).click()
+
+     def get_total_price(self):
+
+          total_element = self.wait.until(
+        EC.visibility_of_element_located(self.total))
+          
+          return total_element.text

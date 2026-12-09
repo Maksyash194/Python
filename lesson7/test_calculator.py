@@ -12,13 +12,16 @@ def driver():
     yield driver
     driver.quit()
 
-def test_calculator(delay_seconds,text, delay_input, button_num_submit, button_action_submit, button_rez_submit):
-    driver.get("https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
-    driver.wait.until(EC.presence_of_element_located(delay_input))
-    driver.find_element(delay_input).clear()
-    driver.find_element(delay_input).send_keys(delay_seconds)
-    driver.find_element(button_num_submit).click()
-    driver.find_element(button_action_submit).click()
-    driver.find_element(button_rez_submit).click()
-    driver.wait_45.until(EC.text_to_be_present_in_element(text))
+def test_calculator(driver):
+    page = PagesCalculator(driver, 
+    url="https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
+    page.open_pages()
+    page.delay(45)
+    page.num("7")
+    page.action()
+    page.num("8")
+    page.total()
+    page.delay = driver.find_element(
+    By.CSS_SELECTOR, "#delay").send_keys("45")
+    assert page.end("15")
     
