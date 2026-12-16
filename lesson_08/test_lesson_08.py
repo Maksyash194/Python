@@ -12,7 +12,6 @@ headers = {
 
 @pytest.fixture
 def created_project():
-    """Создаёт проект перед тестом и удаляет его после."""
     payload = {"title": f"Maxim-{uuid.uuid4().hex[:8]}", "users": {}}
     resp = requests.post(
         f"{base_url}/projects",
