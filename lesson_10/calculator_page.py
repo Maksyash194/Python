@@ -1,4 +1,4 @@
-from typing import List, Tuple
+from typing import Tuple
 import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
@@ -12,7 +12,6 @@ class PagesCalculator:
     """
 
     delay_input: Tuple[str, str] = (By.CSS_SELECTOR, "#delay")
-    num_submit: Tuple[str, str] = (By.XPATH, f"//span[text()='{"number"}']")
     action_submit: Tuple[str, str] = (By.XPATH, "//span[text() = '+']")
     result_submit: Tuple[str, str] = (By.XPATH, "//span[text() = '=']")
     result: Tuple[str, str] = (By.CSS_SELECTOR, ".screen")
@@ -40,20 +39,14 @@ class PagesCalculator:
 
         :param delay_seconds: задержка в секундах
         """
-        self.driver.find_element(
-            *self.delay_input).clear()
-        self.driver.find_element(
-            *self.delay_input).send_keys()
+        input_field = self.driver.find_element(*self.delay_input)
+        input_field.clear()
+        input_field.send_keys(str(delay_seconds))
 
     @allure.step("Нажимаем цифру: {number}")
     def num(self, number: str) -> None:
-        """Нажимает кнопку с цифрой на калькуляторе.
-
-        :param number: цифра в виде строки ("0"–"9")
-        """
-        self.num_submit = (
-            By.XPATH, f"//span[text()='{number}']")
-        self.driver.find_element(*self.num_submit).click()
+        num_submit: Tuple[str, str] = (By.XPATH, f"//span[text()='{number}']")
+        self.driver.find_element(*num_submit).click()
 
     @allure.step("Нажимаем операцию сложения (+)")
     def action(self) -> None:
